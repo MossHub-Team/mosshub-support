@@ -1,0 +1,230 @@
+/* Shared controls for account, reports and subscriptions. Preserve native semantics. */
+:is(.mh-ledger,.mh-rhistory,.mh-statement,.mh-sub,.mh-diag,.mh-app,.mh-admin-fullscreen) {
+  --ctl-accent:var(--mh-blue,var(--adm-accent,#285d95));
+  --ctl-ink:var(--mh-text,#203852);
+  --ctl-muted:var(--mh-muted,#516b84);
+  --ctl-panel:var(--mh-panel,#fff);
+  --ctl-soft:var(--mh-blue-wash,#edf4fc);
+  --ctl-stroke:var(--mh-line,#d7e3ee);
+  --ctl-ring:0 0 0 3px color-mix(in srgb,var(--ctl-accent) 13%,transparent);
+}
+:is(.mh-ledger,.mh-rhistory,.mh-statement,.mh-sub,.mh-diag,.mh-app,.mh-admin-fullscreen) :is(button,summary,input,textarea,a):focus-visible {
+  outline:2px solid var(--ctl-accent);outline-offset:2px;
+}
+:is(.mh-ledger,.mh-rhistory,.mh-statement,.mh-sub,.mh-diag,.mh-reports,.mh-app-choice,.mh-admin-fullscreen) :is(input,textarea,button,summary) {
+  -webkit-tap-highlight-color:transparent;
+}
+body :is(.mh-ledger,.mh-rhistory,.mh-statement) form input {
+  box-sizing:border-box; min-width:0; max-width:100%; height:36px; padding:0 11px;
+  color:var(--ctl-ink); background:var(--mh-field-bg,#fff); border:1px solid var(--ctl-stroke);
+  border-radius:9px; font:inherit; font-size:13px;
+  transition:background .15s,box-shadow .15s,border-color .15s;
+}
+body :is(.mh-ledger,.mh-rhistory,.mh-statement,.mh-diag) form input:not(:disabled):hover {
+  border-color:color-mix(in srgb,var(--ctl-accent) 42%,var(--ctl-stroke));
+}
+body :is(.mh-ledger,.mh-rhistory,.mh-statement,.mh-diag) form input:focus,
+body :is(.mh-ledger,.mh-rhistory,.mh-statement) form .mh-date:focus-within input {
+  outline:none;box-shadow:var(--ctl-ring);border-color:var(--ctl-accent);background:var(--ctl-panel)
+}
+:is(.mh-ledger,.mh-rhistory,.mh-statement,.mh-diag) input::placeholder {
+  color:color-mix(in srgb,var(--ctl-muted) 82%,var(--ctl-panel));opacity:1;
+}
+body .mh-reports>nav {gap:5px; width:fit-content;max-width:100%;padding:4px;background:var(--mh-control-bg,#f2f6fa);border:1px solid var(--mh-rule,#e4ecf4);border-radius:13px}
+body .mh-reports>nav button {
+  color:var(--mh-muted,#435e77); background:transparent; border:1px solid transparent; border-radius:9px;
+  padding:6px 13px;min-height:34px;transition:background .16s,color .16s,box-shadow .16s;
+}
+body .mh-reports>nav button[aria-pressed=true] {
+  color:var(--mh-blue,#174e83); background:var(--mh-panel,#fff);border-color:var(--mh-line,#d9e5f0);
+  box-shadow:0 2px 5px #27476b10; font-weight:600;
+}
+body .mh-reports>nav button[aria-pressed=false]:enabled:hover {color:var(--mh-blue,#174e83);background:var(--mh-blue-wash,#e6eff8)}
+body :is(.mh-statement,.mh-rhistory) footer {
+  display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;
+  font-size:13px;color:var(--ctl-muted);font-variant-numeric:tabular-nums;
+}
+body :is(.mh-statement,.mh-rhistory) :is(footer button,form>button[type=reset],p[role=alert] button) {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;
+  padding:5px 13px;border:1px solid var(--ctl-stroke);border-radius:9px;background:var(--ctl-panel);
+  font:inherit;font-size:13px;color:var(--ctl-ink);transition:background-color .15s,border-color .15s,color .15s;
+}
+body :is(.mh-statement,.mh-rhistory) :is(footer button,form>button[type=reset],p[role=alert] button):enabled:hover {
+  color:var(--ctl-accent);background:var(--ctl-soft);border-color:color-mix(in srgb,var(--ctl-accent) 35%,var(--ctl-stroke))
+}
+body :is(.mh-statement,.mh-rhistory) footer button:disabled {opacity:.52;cursor:not-allowed}
+body .mh-rhistory form>button[type=submit] {background:var(--ctl-accent);border-color:var(--ctl-accent);color:var(--ctl-panel);min-height:36px;transition:filter .15s}
+body .mh-rhistory form>button[type=submit]:enabled:hover {filter:brightness(1.09)}
+body :is(.mh-statement,.mh-rhistory,.mh-ledger) :is(footer,form,nav) button:active:enabled:not(.mh-date-trigger) {translate:0 1px}
+:is(.mh-ledger,.mh-statement,.sub-page,.mh-diag) details>summary,summary.mh-disclosure {
+  cursor:pointer;display:flex;align-items:center;gap:8px;width:fit-content;min-height:34px;
+  padding:3px 8px;list-style:none;border-radius:8px;color:var(--ctl-accent,#295984);font-size:13px;
+  transition:background-color .16s;
+}
+:is(.mh-ledger,.mh-statement,.sub-page,.mh-diag) details>summary:hover,summary.mh-disclosure:hover {background:var(--ctl-soft,#edf4fc)}
+:is(.mh-ledger,.mh-statement,.sub-page,.mh-diag,.mh-rhistory) summary::-webkit-details-marker,summary.mh-disclosure::-webkit-details-marker {display:none}
+:is(.mh-ledger,.mh-statement,.sub-page,.mh-diag) details>summary::after,summary.mh-disclosure::after,body .mh-rhistory details>summary::after {
+  content:"";display:inline-block;width:7px;height:7px;box-sizing:border-box;flex:none;margin:0 3px 3px;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .18s cubic-bezier(.2,.8,.2,1)
+}
+:is(.mh-ledger,.mh-statement,.sub-page,.mh-diag,.mh-rhistory) details[open]>summary::after,details[open]>summary.mh-disclosure::after {transform:translateY(3px) rotate(225deg)}
+:is(.mh-ledger,.mh-statement,.sub-page,.mh-diag,.mh-rhistory) details[open]>:not(summary) {animation:mh-reveal-controls .16s ease-out}
+@keyframes mh-reveal-controls {from{opacity:0;translate:0 -3px}}
+body .mh-rhistory summary {transition:background-color .16s;list-style:none}
+body .mh-rhistory details[open]>summary {color:var(--ctl-accent);background:var(--ctl-soft);border-radius:9px}
+body .mh-rhistory details[open]>summary::after {transform:translateY(3px) rotate(225deg)}
+@container (max-width:620px) {
+  body .mh-rhistory details>summary {grid-template-columns:minmax(0,1fr) minmax(0,1fr) 14px;gap:6px}
+  body .mh-rhistory details>summary::after {grid-column:3;grid-row:1/3}
+  body .mh-rhistory details>summary b {text-align:right}
+  body .mh-reports .mh-rhistory form>button {min-height:40px}
+}
+@container (max-width:480px) {
+  body .mh-reports>nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;box-sizing:border-box;gap:2px}
+  body .mh-reports>nav button {justify-content:center;padding:5px 1px;min-height:36px;font-size:12px}
+}
+@container (max-width:580px) {
+  body :is(.mh-ledger,.mh-rhistory) form input {height:40px}
+}
+body input.mh-tick:is([type=radio],[type=checkbox]) {
+  appearance:none;display:inline-grid;place-items:center;box-sizing:border-box;flex:none;
+  margin:0 6px 0 0;padding:0;width:17px;height:17px;min-height:0;
+  border:1.5px solid var(--mh-muted,#8ba4bc);border-radius:5px;vertical-align:middle;background:var(--ctl-panel);
+  transition:background .14s,border-color .14s,box-shadow .14s;cursor:pointer;
+}
+body input.mh-tick[type=radio]{border-radius:50%}
+body input.mh-tick:is([type=radio],[type=checkbox]):checked {border-color:var(--ctl-accent);background:var(--ctl-accent)}
+body input.mh-tick:is([type=radio],[type=checkbox])::before {
+  content:"";width:8px;height:4px;border:solid var(--ctl-panel);border-width:0 0 2px 2px;
+  transform:translateY(-1px) rotate(-45deg) scale(0);transition:scale .15s,transform .15s
+}
+body input.mh-tick[type=radio]::before {width:7px;height:7px;border:0;background:var(--ctl-panel);border-radius:50%;transform:scale(0)}
+body input.mh-tick[type=checkbox]:checked::before {transform:translateY(-1px) rotate(-45deg) scale(1)}
+body input.mh-tick[type=radio]:checked::before {transform:scale(1)}
+body input.mh-tick:is([type=radio],[type=checkbox]):enabled:hover {box-shadow:var(--ctl-ring);border-color:var(--ctl-accent)}
+
+body input.mh-tick:disabled {opacity:.5;cursor:not-allowed}
+@media (forced-colors:active) {
+  body input.mh-tick:is([type=radio],[type=checkbox]) {appearance:auto}
+  body input.mh-tick::before {display:none}
+}
+
+.mh-app .mh-rhistory {
+  color:var(--mh-text);background:var(--mh-panel);border:1px solid var(--mh-rule);
+  font-size:13px;border-radius:var(--mh-control-radius,12px);
+}
+.mh-app .mh-rhistory :is(header,dt,summary span) {color:var(--mh-muted)}
+.mh-app .mh-rhistory summary {border-top-color:var(--mh-rule)}
+.mh-app .mh-rhistory summary:hover,.mh-app .mh-rhistory dl {background:var(--mh-panel-low)}
+.mh-app .mh-rhistory select.mh-choice,.mh-app .mh-statement select.mh-choice {
+  color:var(--mh-text);border:1px solid var(--mh-line);background:var(--mh-field-bg);height:36px;border-radius:9px
+}
+.mh-app .mh-statement form > button {height:36px;border-radius:9px}
+.mh-app .mh-statement-list button[aria-pressed=true] {box-shadow:inset 3px 0 var(--mh-blue)}
+.mh-app .mh-statement-list button[aria-pressed=false]:hover {background:var(--mh-control-bg)}
+.mh-app .mh-statement-info button {padding:5px 8px;border-radius:7px}
+.mh-app .mh-statement-info button:hover {background:var(--mh-action-hover)}
+.mh-app .mh-statement details input {flex:1 1 118px}
+.mh-app .mh-statement form>input[type=search] {flex:1 1 190px}
+
+
+.mh-app :is(.mh-login-form,.mh-cash,.mh-profile-form,.mh-support) input:not([type=file]):not([type=checkbox]):not([type=radio]):focus-visible,
+.mh-app .mh-support .editor:focus-within,.mh-app .mh-profile-file:focus-within {
+  outline:0;border-color:var(--mh-blue);box-shadow:var(--ctl-ring)
+}
+.mh-app .mh-preference:has(input[type=checkbox]:enabled) {cursor:pointer}
+.mh-app .mh-preference input[type=checkbox]:enabled:hover {box-shadow:var(--ctl-ring);cursor:pointer}
+.mh-app .mh-app-choice:has(input:checked) {border-color:var(--mh-blue-line);background:var(--mh-blue-wash)}
+.mh-app .mh-app-choice:focus-within {box-shadow:var(--ctl-ring)}
+.mh-app .mh-app-choice {transition:background-color .16s,border-color .16s,box-shadow .16s}
+.mh-app .mh-profile-actions[open]>.mh-button {animation:mh-reveal-controls 160ms ease-out}
+.mh-app progress::-webkit-progress-value {transition:width .28s ease-out}
+.mh-app :is(.mh-support,.sub-page) progress {overflow:hidden;border-radius:8px}
+.mh-app :is(.mh-support,.sub-page) progress::-webkit-progress-value {background:linear-gradient(90deg,var(--mh-blue),var(--mh-bar-accent));border-radius:8px}
+.mh-app .mh-profile-actions summary:focus-visible,.mh-app .mh-app-choice input:focus-visible {outline:2px solid var(--mh-blue);outline-offset:2px}
+@container (max-width:620px) {
+  body .mh-statement form > .mh-date-pair {width:100%}
+  body .mh-statement form > button {flex:1 1 calc(50% - 5px);justify-content:center}
+  body .mh-statement form > input[type=search] {flex-basis:100%}
+  body .mh-statement form > select.mh-choice {flex:1 1 29%}
+  body .mh-statement form > select.mh-choice[name=asset] {flex-basis:21%}
+}
+
+.mh-app .mh-statement form>button[type=submit] {
+  background:var(--mh-blue); color:var(--mh-panel); border:1px solid var(--mh-blue);padding-inline:14px
+}
+.mh-app .mh-statement form>button[type=submit]:enabled:hover {filter:brightness(1.08)}
+
+/* Common interaction states, including dialogs mounted outside .mh-app. */
+body:has(.mh-app) :is(.mh-profile-editor,.mh-about,.mh-app,.mh-gateway-menu,.mh-toast) {
+  --mh-control-halo: 0 0 0 3px var(--mh-field-ring);
+}
+.mh-profile-editor .mh-profile-form input:not([type=file]),
+.mh-app .mh-login-form .mh-field input,.mh-support .address-field input {
+  transition: border-color var(--mh-smooth),background-color var(--mh-smooth),box-shadow var(--mh-smooth);
+}
+.mh-profile-editor .mh-profile-name input:focus,
+.mh-profile-editor .mh-profile-file:focus-within,
+.mh-app .mh-support .editor:focus-within {
+  border-color:var(--mh-blue); box-shadow:var(--mh-control-halo);outline:none;
+}
+
+.mh-app .mh-login-eye[aria-pressed=true], .mh-app .mh-support .chat-actions [aria-expanded=true],
+.mh-app .mh-profile-actions[open] summary {
+  color:var(--mh-blue);background:var(--mh-blue-wash)
+}
+.mh-app .mh-profile-actions summary {display:grid;place-items:center;min-width:32px;min-height:30px;
+  transition:background-color .16s,color .16s}
+.mh-app .mh-profile-actions>.mh-button:hover {background:var(--mh-red-wash);color:var(--mh-red)}
+.mh-app .mh-gateway-pages {
+  border-radius:calc(var(--mh-control-radius) + 3px);padding:3px;gap:4px;background:var(--mh-control-bg);
+  border:1px solid var(--mh-rule);color:var(--mh-muted);font-size:12px
+}
+.mh-app .mh-gateway-pages .mh-icon-button {
+  height:29px;width:29px;border-radius:var(--mh-control-radius);background:var(--mh-panel);
+  border:1px solid var(--mh-line);color:var(--mh-blue)
+}
+.mh-app .mh-gateway-pages button.mh-icon-button[aria-disabled=true] {
+  cursor:not-allowed;transform:none;background:transparent;color:var(--mh-unavailable);border-color:transparent;opacity:.65
+}
+.mh-app .mh-gateway-pages button[aria-disabled=false]:hover {background:var(--mh-blue-wash);border-color:var(--mh-blue-line)}
+.mh-app .mh-gateway-pages [role=status] {min-width:42px;font-weight:550}
+.mh-app .mh-support :is(.transfer,.photo-progress,.msg-actions,.chip) button:not(.mh-button),
+.mh-app .mh-login-extra-actions a,.mh-app .mh-link {
+  transition:color .15s,background-color .15s,box-shadow .15s,scale .15s;border-radius:var(--mh-control-radius)
+}
+.mh-app .mh-support :is(.transfer,.photo-progress,.msg-actions) button:not(.mh-button) {
+  min-height:25px; padding-inline:7px; background:var(--mh-panel); color:var(--mh-blue); border:1px solid var(--mh-blue-line)
+}
+.mh-app .mh-support :is(.transfer,.photo-progress,.msg-actions,.chip) button:enabled:hover {
+  color:var(--mh-action-ink);background:var(--mh-action-hover)
+}
+.mh-app :is(.mh-login-google,.mh-login-eye,.mh-link,.mh-pin,.mh-support .latest,.mh-support .transfer button,.mh-support .msg-actions button):enabled:active {scale:.96}
+.mh-app :is(.mh-login-form,.mh-support,.mh-app-choice,.mh-task-card,.mh-clients,.mh-preference) :is(input,button,textarea):disabled,
+:is(.mh-profile-editor,.mh-about,.mh-update-dialog) button:disabled {cursor:not-allowed;opacity:.56}
+.mh-app [aria-busy=true] button:disabled, .mh-app .mh-ring {cursor:progress}
+:is(.mh-app,.mh-about,.mh-profile-editor,.mh-toast) :is(.mh-button,.mh-icon-button,.mh-link,.mh-segments button,.mh-nav button,.mh-login-eye,.mh-support button,.mh-hourly-slot,.mh-gateway-trigger):focus-visible {
+  outline:2px solid var(--mh-blue);outline-offset:1px;box-shadow:var(--mh-control-halo)
+}
+.mh-app .mh-clients .mh-pin:focus-visible {opacity:1}
+.mh-app .mh-segments button:focus-visible {outline-offset:-2px}
+.mh-app .mh-login-password input:disabled, .mh-profile-editor .mh-profile-name input:disabled {color:var(--mh-unavailable)}
+.mh-app .mh-progress-track,.mh-app .mh-support progress {background:var(--mh-bar-empty);border-radius:99px;overflow:hidden}
+.mh-app .mh-progress-track:not([data-indeterminate]) span {
+  background:linear-gradient(90deg,var(--mh-bar),var(--mh-bar-accent));border-radius:inherit
+}
+.mh-app .mh-support progress::-webkit-progress-bar {background:var(--mh-bar-empty)}
+@media (pointer:coarse) {
+  .mh-app .mh-gateway-pages .mh-icon-button,.mh-app .mh-profile-actions summary {width:36px;height:36px}
+  .mh-app .mh-support :is(.transfer,.msg-actions) button {min-height:34px}
+}
+
+.mh-support .media-bar button {transition:background-color .15s,scale .12s,opacity .15s}
+.mh-support .media-bar button:focus-visible {outline:2px solid #add4ff;outline-offset:2px}
+.mh-support .media-bar button:enabled:active {scale:.94}
+.mh-support .media-bar button:disabled {opacity:.42;cursor:not-allowed}
+.mh-support dialog.chat-media[open] .media-bar {animation:mh-reveal-controls .18s ease-out}
+.mh-support .media-stage img:active {cursor:grabbing}
+.mh-toast[data-sonner-toast] {overflow-wrap:anywhere;line-height:1.55}
+.mh-toast[data-sonner-toast] :is([data-button],[data-close-button]):focus-visible {outline:2px solid var(--mh-blue);outline-offset:3px}
+.mh-app .mh-error[role=alert],.mh-profile-form p[role=alert] {overflow-wrap:anywhere;line-height:1.55;animation:mh-reveal-controls .16s ease-out}

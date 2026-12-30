@@ -1,0 +1,329 @@
+@import "./surface.css";
+@import "./controls.css";
+.mh-scroll {
+  width: 100%;
+  overflow: auto;
+  padding: 12px 14px;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mh-line) transparent;
+}
+.mh-page-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 25px;
+  margin-bottom: 7px;
+}
+.mh-card {
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--mh-outline) 38%, transparent);
+  border-radius: var(--mh-radius);
+  background: var(--mh-panel);
+  box-shadow: var(--mh-depth);
+}
+.mh-error {
+  color: var(--mh-red);
+  overflow-wrap: anywhere;
+}
+.mh-placeholder,
+.mh-login {
+  display: grid;
+  height: 100%;
+  place-content: center;
+}
+.mh-placeholder {
+  grid-auto-flow: column;
+  gap: 7px;
+  align-items: center;
+  color: var(--mh-muted);
+}
+.mh-login-card {
+  display: grid;
+  justify-items: stretch;
+  gap: 9px;
+  width: min(374px, 100%);
+  padding: 14px 17px 12px;
+  background: linear-gradient(155deg, var(--mh-panel), var(--mh-panel-low));
+  border: 1px solid var(--mh-outline);
+  border-radius: var(--mh-radius);
+  box-shadow: var(--mh-pop-depth);
+}
+.mh-brand-tile {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e0eaf5;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #fff, #edf4fa);
+  box-shadow: inset 0 1px #fff;
+}
+.mh-brand-tile img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+.mh-login-logo {
+  justify-self: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 15px;
+  box-shadow:
+    inset 0 1px #fff,
+    0 12px 26px -18px #305d8b86;
+  animation: mh-surface-enter var(--mh-enter) var(--mh-ease) both;
+}
+.mh-login-logo img {
+  width: 74px;
+  height: 74px;
+}
+.mh-login-card p:not(.mh-error) {
+  color: var(--mh-muted);
+}
+.mh-login {
+  position: relative;
+  isolation: isolate;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  grid-template-columns: minmax(0, 374px);
+  row-gap: 13px;
+  justify-content: center;
+  align-content: safe center;
+  padding: 12px 16px;
+}
+.mh-login::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 32%,
+    var(--mh-wallet-bg),
+    transparent 64%
+  );
+  opacity: 0.74;
+  pointer-events: none;
+  content: "";
+}
+.mh-login-methods {
+  width: 100%;
+}
+.mh-login-methods button {
+  min-height: 29px;
+}
+
+.mh-login-qr {
+  min-height: 225px;
+  align-content: center;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 7px;
+}
+.mh-qr-frame {
+  position: relative;
+  width: 172px;
+  height: 172px;
+  display: grid;
+  place-items: center;
+  background: white;
+  border: 1px solid var(--mh-rule);
+  border-radius: 11px;
+  box-shadow: 0 1px 4px #294b7c0a;
+}
+.mh-qr-frame::before {
+  position: absolute;
+  inset: 4px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(var(--mh-blue-line), var(--mh-blue-line)) left top / 13px
+      2px no-repeat,
+    linear-gradient(var(--mh-blue-line), var(--mh-blue-line)) left top / 2px
+      13px no-repeat,
+    linear-gradient(var(--mh-blue-line), var(--mh-blue-line)) right top / 13px
+      2px no-repeat,
+    linear-gradient(var(--mh-blue-line), var(--mh-blue-line)) right top / 2px
+      13px no-repeat,
+    linear-gradient(var(--mh-blue-line), var(--mh-blue-line)) left bottom / 13px
+      2px no-repeat,
+    linear-gradient(var(--mh-blue-line), var(--mh-blue-line)) left bottom / 2px
+      13px no-repeat,
+    linear-gradient(var(--mh-blue-line), var(--mh-blue-line)) right bottom /
+      13px 2px no-repeat,
+    linear-gradient(var(--mh-blue-line), var(--mh-blue-line)) right bottom / 2px
+      13px no-repeat;
+}
+.mh-qr-unavailable {
+  color: #657f9f;
+}
+.mh-login-form {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  min-height: 225px;
+  align-content: center;
+  gap: 10px;
+}
+.mh-field {
+  display: grid;
+  gap: 5px;
+  color: var(--mh-text);
+  font-size: 13px;
+  transition: color var(--mh-smooth) var(--mh-ease);
+}
+.mh-field:focus-within {
+  color: var(--mh-blue);
+}
+.mh-login-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 11px;
+  border: 1px solid var(--mh-line);
+  border-radius: var(--mh-control-radius);
+  background: var(--mh-field-bg);
+  color: var(--mh-text);
+  font-size: 14px;
+  caret-color: var(--mh-blue);
+  transition:
+    border-color var(--mh-smooth) var(--mh-ease),
+    background-color var(--mh-smooth) var(--mh-ease),
+    box-shadow var(--mh-smooth) var(--mh-ease);
+}
+.mh-login-form input::placeholder {
+  color: var(--mh-muted);
+}
+.mh-login-form input:focus {
+  border-color: var(--mh-blue);
+  background: var(--mh-field-focus);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--mh-field-ring);
+}
+.mh-login-form input:disabled {
+  cursor: wait;
+}
+.mh-login-password {
+  position: relative;
+  display: block;
+}
+.mh-login-password input {
+  padding-right: 43px;
+}
+.mh-login-eye {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 38px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mh-muted);
+  cursor: pointer;
+  transition:
+    color var(--mh-smooth) var(--mh-ease),
+    background-color var(--mh-smooth) var(--mh-ease);
+}
+.mh-login-eye:hover {
+  color: var(--mh-blue);
+  background: var(--mh-tint);
+}
+.mh-login-form > .mh-primary {
+  height: 43px;
+  margin-top: 3px;
+  font-size: 13px;
+}
+.mh-login-google {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 41px;
+  border: 1px solid var(--mh-outline);
+  border-radius: var(--mh-control-radius);
+  background: var(--mh-control-bg);
+  color: var(--mh-text);
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  transition:
+    background-color var(--mh-smooth) var(--mh-ease),
+    transform var(--mh-smooth) var(--mh-ease);
+}
+.mh-login-google:hover:not(:disabled) {
+  background: var(--mh-tint);
+}
+.mh-login-google:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.mh-login-google-icon {
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+}
+.mh-login-google-icon img {
+  width: 18px;
+  height: 18px;
+  transform: scale(1.92);
+}
+.mh-login-google-pending {
+  min-height: 271px;
+  width: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  color: var(--mh-muted);
+}
+.mh-await-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--mh-tint);
+}
+.mh-login-extra-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--mh-muted);
+  font-size: 12px;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+.mh-login-extra-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--mh-blue);
+  cursor: pointer;
+  transition: background-color var(--mh-smooth) var(--mh-ease);
+}
+.mh-login-extra-actions span a { display:inline; padding:0; }
+.mh-login-extra-actions a:hover {
+  background: var(--mh-blue-wash);
+  text-decoration: underline;
+}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui}.mh-app{background:var(--mh-bg);color:var(--mh-text);height:100vh;padding:22px;display:flex;flex-direction:column}.mh-support{flex:1}.mh-login{margin:auto}button,input,textarea{font:inherit}button{cursor:pointer}

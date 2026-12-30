@@ -6,3 +6,11 @@
 *.log
 *.pem
 *.key
+/desktop/ui/
+/desktop/target/
+/desktop/gen/
+/desktop/node_modules/
+
+lab.env
+support-realm.json
+node_modules/

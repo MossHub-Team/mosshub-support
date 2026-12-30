@@ -7,7 +7,7 @@ use std::{
 use tauri::{ipc::Channel, AppHandle};
 use tokio::sync::watch;
 
-#[cfg(windows)]
+#[cfg(all(windows,feature="modular-renderer"))]
 mod package;
 #[cfg(all(windows, not(dev), feature = "modular-renderer"))]
 pub(crate) use package::connection_asset;
@@ -160,7 +160,7 @@ pub async fn support_prepare(
     if !EXTERNAL {
         return Ok(());
     }
-    #[cfg(windows)]
+    #[cfg(all(windows,feature="modular-renderer"))]
     {
         use tauri::Manager;
         static LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());

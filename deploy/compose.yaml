@@ -1,0 +1,80 @@
+x-db: &db
+  image: postgres:18
+  environment:
+    POSTGRES_USER: support
+    POSTGRES_DB: support
+    POSTGRES_PASSWORD: ${DB_PASSWORD:?generate lab.env}
+  healthcheck:
+    test: ["CMD","pg_isready","-h","127.0.0.1","-U","support"]
+    interval: 4s
+    timeout: 3s
+    retries: 30
+
+services:
+  rooms:
+    <<: *db
+    volumes:
+      - rooms:/var/lib/postgresql
+      - ../network/server/schema.sql:/docker-entrypoint-initdb.d/01.sql:ro
+  accounts:
+    <<: *db
+    volumes:
+      - accounts:/var/lib/postgresql
+      - ../network/server/accounts.sql:/docker-entrypoint-initdb.d/01.sql:ro
+  seed:
+    image: alpine:3.22
+    command: ["sh","-ec","cp /seed/realm.json /out/support-realm.json && chmod 444 /out/support-realm.json"]
+    volumes:
+      - ${LAB_DIR:?absolute path}/support-realm.json:/seed/realm.json:ro
+      - realm:/out
+  identity:
+    depends_on:
+      seed: {condition: service_completed_successfully}
+    image: quay.io/keycloak/keycloak:26.3.5
+    command: ["start-dev","--import-realm"]
+    volumes:
+      - realm:/opt/keycloak/data/import:ro
+  server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment: &env
+      ACCOUNT_DATABASE_URL: postgres://support:${DB_PASSWORD}@accounts/support?sslmode=disable
+      DATABASE_URL: postgres://support:${DB_PASSWORD}@rooms/support?sslmode=disable
+      PUBLIC_ORIGIN: http://127.0.0.1:56934
+      LISTEN: ":8080"
+      OIDC_ISSUER: http://identity:8080/realms/support
+      MOBILE_PASSWORD_CLIENT_ID: support-desktop
+      MOBILE_PASSWORD_CLIENT_SECRET: ${MOBILE_PASSWORD_CLIENT_SECRET:?generate lab.env}
+    restart: on-failure
+    ports: ["127.0.0.1:56934:8080"]
+    depends_on:
+      seed: {condition: service_completed_successfully}
+      rooms: {condition: service_healthy}
+      accounts: {condition: service_healthy}
+      seed:
+    image: alpine:3.22
+    command: ["sh","-ec","cp /seed/realm.json /out/support-realm.json && chmod 444 /out/support-realm.json"]
+    volumes:
+      - ${LAB_DIR:?absolute path}/support-realm.json:/seed/realm.json:ro
+      - realm:/out
+  identity:
+    depends_on:
+      seed: {condition: service_completed_successfully} {condition: service_started}
+  provision:
+    profiles: ["bootstrap"]
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment: *env
+    entrypoint: ["/usr/local/bin/provision","lab","/lab/support-realm.json"]
+    volumes:
+      - realm:/lab:ro
+    depends_on:
+      seed: {condition: service_completed_successfully}
+      rooms: {condition: service_healthy}
+      accounts: {condition: service_healthy}
+volumes:
+  rooms:
+  accounts:
+  realm:

@@ -1,11 +1,11 @@
 //! One transient support transport for the authenticated desktop. It shares
 //! the signed host process but never registers the customer's personal device.
 #[cfg(test)]
-mod bridge_test;
-mod control;
+#[path="support/bridge_test.rs"] mod bridge_test;
+#[path="support/control.rs"] mod control;
 #[cfg(test)]
-mod tests;
-mod wire;
+#[path="support/tests.rs"] mod tests;
+#[path="support/wire.rs"] mod wire;
 
 use super::{
     process::{self, Host, SupportPort},

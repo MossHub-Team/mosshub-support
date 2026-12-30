@@ -1,0 +1,24 @@
+{
+  "productName": "Support",
+  "version": "0.1.0",
+  "identifier": "org.example.support.customer",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Support",
+        "width": 1080,
+        "height": 750
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": false
+  }
+}
