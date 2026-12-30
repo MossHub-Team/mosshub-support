@@ -1,4 +1,5 @@
 import { desktopCapability, type DesktopTool } from "./desktopTools";
+import type { OrderedChannel } from "./mossnet";
 import {
   AppTools,
   exact,
@@ -33,7 +34,7 @@ type View = {
   packageStatus?: "preparing" | "ready" | "failed";
 };
 type Link = {
-  channel: RTCDataChannel;
+  channel: OrderedChannel;
   room: string;
   generation: number;
   outgoing: string[];
@@ -140,7 +141,7 @@ export class Assistance {
     this.snapshot = initial();
     this.update({});
   }
-  attach(channel: RTCDataChannel, room: string, generation: number) {
+  attach(channel: OrderedChannel, room: string, generation: number) {
     if (
       !room ||
       !generation ||

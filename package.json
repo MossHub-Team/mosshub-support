@@ -3,8 +3,7 @@
   "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "start": "node server/main.mjs",
-    "test": "node --test tests/dual.mjs"
+    "test": "vitest run --environment jsdom --globals ui/SupportMossNet.test.tsx ui/mossnet.test.ts"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.10.1",
@@ -19,5 +18,9 @@
     "vitest": "^2.0.5",
     "@testing-library/react": "^16.0.1",
     "@types/node": "^20.0.0"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0",
+    "@testing-library/jest-dom": "^6.6.3"
   }
 }

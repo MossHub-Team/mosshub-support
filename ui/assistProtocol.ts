@@ -171,7 +171,7 @@ export function title(action: Action) {
     case "health":
       return "检查 MossHub 组件";
     case "link":
-      return "检查直连质量";
+      return "检查连接质量";
     case "navigate":
       return "打开" + pages[action.value] + "页";
   }

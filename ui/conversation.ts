@@ -1,4 +1,5 @@
 import { FileSender } from "./fileSender";
+import type { OrderedChannel } from "./mossnet";
 import { chatImageType, matchesImageHeader, maxFile } from "./chatImage";
 import {
   chunk,
@@ -56,8 +57,8 @@ const decoder = new TextDecoder();
 export class Conversation {
   private messages = new Map<string, Message>();
   private chunks = new Map<string, ArrayBuffer[]>();
-  private channel?: RTCDataChannel;
-  private bulk?: RTCDataChannel;
+  private channel?: OrderedChannel;
+  private bulk?: OrderedChannel;
   private peerZip = false;
   private peerBulk = false;
   private chatIn?: Promise<void>;
@@ -158,7 +159,7 @@ export class Conversation {
       if (this.chatIn === task) this.chatIn = undefined;
     });
   }
-  private listen(channel: RTCDataChannel, bulk: boolean) {
+  private listen(channel: OrderedChannel, bulk: boolean) {
     channel.binaryType = "arraybuffer";
     channel.bufferedAmountLowThreshold = chunk / 4;
     channel.onbufferedamountlow = this.files.wake;
@@ -188,7 +189,7 @@ export class Conversation {
       }
     };
   }
-  attach(channel?: RTCDataChannel, bulk?: RTCDataChannel) {
+  attach(channel?: OrderedChannel, bulk?: OrderedChannel) {
     for (const previous of [this.channel, this.bulk]) {
       if (!previous) continue;
       previous.onmessage = null;

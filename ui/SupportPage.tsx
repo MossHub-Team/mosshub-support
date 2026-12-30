@@ -922,6 +922,14 @@ function Composer({ client, state }: { client: SupportClient; state: Status }) {
   );
 }
 
+const routeNames = {
+  direct: "MossNet 直连",
+  public: "MossNet 公益中继",
+  manual: "MossNet 手动中继",
+  mossnet: "MossNet",
+  legacy: "兼容连接",
+};
+
 function Chat({ client, state }: { client: SupportClient; state: Status }) {
   const [logs, setLogs] = useState(false);
   const [copied, setCopied] = useState("");
@@ -930,6 +938,7 @@ function Chat({ client, state }: { client: SupportClient; state: Status }) {
   const [newMessages, setNewMessages] = useState(0);
   const peer = client.staff ? "客户" : state.name || "MossHub 客服";
   const offline = state.stage !== "online";
+  const route = !offline && state.route ? routeNames[state.route] : undefined;
   useEffect(() => {
     if (offline) setLogs(false);
   }, [offline]);
@@ -969,8 +978,13 @@ function Chat({ client, state }: { client: SupportClient; state: Status }) {
     <section className="mh-card conversation">
       <div className="chat-header">
         <Identity person={peer}>
-          <small className={offline ? "" : "positive"}>
-            {offline ? "正在恢复连接" : "加密直连"}
+          <small
+            className={offline ? "" : "positive"}
+            role="status"
+            title={route}
+            aria-label={route ? `加密连接，${route}` : undefined}
+          >
+            {offline ? "正在恢复连接" : "加密连接"}
           </small>
         </Identity>
         <div className="chat-actions">

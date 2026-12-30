@@ -5,6 +5,7 @@ import {
   type DesktopResult,
 } from "./desktopTools";
 import type { LinkEvent, LinkFailure, SupportConnection } from "./connection";
+import type { MossNetPath, NetReply } from "./mossnet";
 import {
   prepareCore,
   cancelPreparation,
@@ -38,6 +39,8 @@ export interface Command {
 }
 export interface Response {
   state: "idle" | "invited" | "accepted" | "closed";
+  mossnet?: boolean;
+  supportVersion?: number;
   room?: string;
   generation?: number;
   name?: string;
@@ -57,6 +60,7 @@ export type Stage =
   | "denied";
 export interface Status {
   stage: Stage;
+  route?: MossNetPath | "legacy";
   room?: string;
   name?: string;
   reachable?: boolean;
@@ -104,6 +108,7 @@ export class SupportClient {
   private pendingEnd?: string;
   private ending?: Promise<boolean>;
   private acceptedRoom?: string;
+  private mossnetRoom?: string;
   private waiting = false;
   private running = false;
   private viewing = false;
@@ -158,6 +163,7 @@ export class SupportClient {
         return (
           res.state === "accepted" &&
           !res.peerAway &&
+          (this.mossnetRoom !== room || res.mossnet === true) &&
           res.room === room &&
           res.generation === generation
         );
@@ -273,6 +279,7 @@ export class SupportClient {
   }
   private update(delta: Partial<Status>) {
     this.snapshot = { ...this.snapshot, ...delta };
+    if (this.snapshot.stage !== "online") this.snapshot.route = undefined;
     for (const listener of this.listeners) listener();
   }
   private send(action: Action, extra: Partial<Command> = {}) {
@@ -285,7 +292,8 @@ export class SupportClient {
     });
   }
   private remember(phase: SessionMarker["phase"], room = "") {
-    if (!this.resume.write({ device: this.device, room, phase })) {
+    const mossnet = phase === "joined" && room === this.mossnetRoom ? true : undefined;
+    if (!this.resume.write({ device: this.device, room, phase, mossnet })) {
       this.update({ error: "无法保存本机恢复记录，请勿退出客户端" });
     }
   }
@@ -293,6 +301,7 @@ export class SupportClient {
     const saved = this.resume.read();
     if (!saved) return;
     this.device = saved.device;
+    this.mossnetRoom = saved.mossnet ? saved.room : undefined;
     if (saved.phase === "ending") {
       this.pendingEnd = saved.room;
       return;
@@ -378,6 +387,7 @@ export class SupportClient {
     this.peerAway = false;
     const invited = this.snapshot.stage === "invited";
     this.acceptedRoom = undefined;
+    this.mossnetRoom = undefined;
     this.documentRoom = undefined;
     this.assistance.reset();
     this.closeDesktop();
@@ -466,6 +476,7 @@ export class SupportClient {
       reason === "signal" ? "暂时无法联系支持服务，正在重试" :
       reason === "wait" ? "还没收到对方的连接响应，正在重试" :
       reason === "lost" ? "连接已中断，正在重新连接" :
+      this.mossnetRoom === this.snapshot.room ? "支持连接暂时中断，正在重新连接" :
       localOnly ? "未获取到公网映射地址，正在重新协商。若持续失败，请尝试更换网络" :
       "双方未能建立直连，正在重试。若持续失败，请尝试更换网络";
     ++this.current;
@@ -493,12 +504,14 @@ export class SupportClient {
     try {
       const poll = await this.send("poll", { room, generation, connected: true });
       if (id !== this.current) return;
-      if (poll.state !== "accepted" || poll.room !== room || poll.generation !== generation || poll.peerAway)
+      if (poll.state !== "accepted" || poll.room !== room || poll.generation !== generation || poll.peerAway ||
+          (this.mossnetRoom === room && poll.mossnet !== true))
         return;
       this.desktopRoom = this.documentRoom = room;
       const grant = await this.send("accept", { room, generation });
       if (id !== this.current) return;
-      if (grant.state !== "accepted" || grant.room !== room || grant.generation !== generation)
+      if (grant.state !== "accepted" || grant.room !== room || grant.generation !== generation ||
+          (this.mossnetRoom === room && grant.mossnet !== true))
         throw new Error("changed");
       this.assistance.grant(room, true, true);
       this.update({ needsPermission: false, stage: "reconnecting", reconnectHint: "正在连接远程协助" });
@@ -617,8 +630,16 @@ export class SupportClient {
       if (out.state === "accepted" && out.room && out.generation &&
           (this.staff || this.acceptedRoom === out.room) &&
           (!this.snapshot.room || this.snapshot.room === out.room)) {
+        if (out.generation < this.generation) return;
+        // A missing capability cannot reopen SDP for a room locked to MossNet.
+        // Only the authenticated control path may confirm the room again.
+        if (this.mossnetRoom === out.room && out.mossnet !== true) {
+          if (this.connection?.active) this.recover("signal");
+          return;
+        }
         if (out.peerAway) {
-          if (!this.peerAway) {
+          if (!this.peerAway || (out.mossnet === true && this.mossnetRoom !== out.room)) {
+            if (out.mossnet === true) this.mossnetRoom = out.room;
             this.disconnect();
             this.remember("joined", out.room);
           }
@@ -631,6 +652,9 @@ export class SupportClient {
           return;
         }
         this.peerAway = false;
+        // MossNet owns the network restart. Reopen a fresh local link in the
+        // authenticated generation instead of generating new offers on every retry.
+        if (out.mossnet === true) this.rejoin = false;
         if (this.rejoin) {
           const room = out.room;
           const generation = out.generation;
@@ -650,6 +674,8 @@ export class SupportClient {
         !this.connection.active &&
         this.snapshot.stage === "reconnecting" &&
         out.state === "accepted" &&
+        out.mossnet !== true &&
+        this.mossnetRoom !== out.room &&
         out.room === this.snapshot.room &&
         out.generation === this.generation
       ) {
@@ -719,20 +745,35 @@ export class SupportClient {
         });
         return;
       }
-      if (out.state !== "accepted" || !out.generation) return;
+      if (out.state !== "accepted" || !out.generation ||
+          (this.snapshot.room && out.room !== this.snapshot.room)) return;
       // Never start a customer connection from a poll without a local acceptance.
       if (!this.staff && this.acceptedRoom !== out.room) {
         if (this.snapshot.stage === "invited") this.close();
         return;
       }
-      if (!this.connection || this.snapshot.stage === "invited") this.remember("joined", out.room);
+      // A legacy restart can itself be the first response to select MossNet.
+      const switched = out.mossnet === true && this.mossnetRoom !== out.room;
+      if (switched) this.mossnetRoom = out.room;
+      if (switched || !this.connection || this.snapshot.stage === "invited")
+        this.remember("joined", out.room);
       if (!this.connection) {
         const Connection = this.staff
           ? (await loadConnection()).SupportConnection
           : this.prepared;
         if (id !== this.current || !this.running || !Connection) return;
+        const device = this.device;
         this.connection = new Connection(this.staff, {
           signal: (action, extra) => this.send(action, extra),
+          net: (request) =>
+            invoke<NetReply>("mosshub_support_net", {
+              userId: this.userId,
+              request: { ...request, device, staff: this.staff },
+            }),
+          denied: () => {
+            this.close("denied");
+            this.schedule(30000);
+          },
           lost: (reason, localOnly) => this.recover(reason, localOnly),
           observe: (event) => this.observeLink(event),
           messages: (messages, incoming) =>
@@ -740,9 +781,13 @@ export class SupportClient {
               messages,
               unread: this.snapshot.unread + Number(incoming && !this.viewing),
             }),
-          open: (tools) => {
+          pathChanged: (route) => this.update({ route }),
+          open: (tools, path) => {
             this.observeLink(this.snapshot.stage === "reconnecting" ? "restored" : "open");
-            this.update({ stage: "online", reconnectHint: undefined });
+            this.update({
+              stage: "online", reconnectHint: undefined,
+              route: path ?? (this.connection?.onMossNet ? "mossnet" : "legacy"),
+            });
             if (tools && this.snapshot.room)
               this.assistance.attach(
                 tools,
@@ -758,7 +803,8 @@ export class SupportClient {
         reachable: true,
         error: undefined,
       });
-      if (this.generation !== out.generation) {
+      if (this.generation !== out.generation ||
+          (this.connection.active && this.connection.onMossNet !== (out.mossnet === true))) {
         const reconnecting = this.generation > 0 || this.snapshot.stage === "reconnecting";
         this.disconnect();
         this.generation = out.generation;

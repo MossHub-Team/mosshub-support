@@ -4,6 +4,7 @@ export type SessionMarker = {
   device: string;
   room: string;
   phase: "inviting" | "joined" | "ending";
+  mossnet?: true;
 };
 
 const id = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -22,7 +23,10 @@ export class SupportResume {
       const inviting = this.staff && record.phase === "inviting";
       if (!inviting && record.phase !== "joined" && record.phase !== "ending") return;
       if (!id.test(record.room) && !(inviting && !record.room)) return;
-      return { device: record.device, phase: record.phase, room: record.room };
+      return {
+        device: record.device, phase: record.phase, room: record.room,
+        mossnet: record.phase === "joined" && record.mossnet === true ? true : undefined,
+      };
     } catch {
       return;
     }

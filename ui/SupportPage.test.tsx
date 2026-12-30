@@ -298,7 +298,7 @@ it("打开技术支持只显示准备入口，手动准备完成才能复制邮�
     fireEvent.click(await screen.findByRole("button", { name: "同意并连接" }));
     await waitFor(() => expect(peer).toHaveBeenCalledOnce());
     expect(peer).toHaveBeenCalledWith({
-      iceServers: [],
+      iceServers: [{ urls: "stun:stun.cloudflare.com:3478" }],
     });
     expect(
       transport.mock.calls.filter(([q]) => q.action === "accept"),
@@ -508,10 +508,16 @@ it("主站短暂离线不拆直连，授权长时间无法确认时停止传输"
     await client.run("accept");
     await vi.advanceTimersByTimeAsync(34999);
     expect(client.read().stage).toBe("online");
+    const page = render(<SupportPage client={client} profile="member" open={vi.fn()} />);
+    const badge = page.getByText("加密连接");
+    expect(badge).toHaveAttribute("title", "兼容连接");
+    expect(badge).toHaveAccessibleName("加密连接，兼容连接");
     expect(close).not.toHaveBeenCalled();
-    await vi.advanceTimersByTimeAsync(1);
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
     expect(close).toHaveBeenCalledOnce();
     expect(client.read().stage).toBe("reconnecting");
+    expect(page.queryByTitle("兼容连接")).toBeNull();
+    page.unmount();
   } finally {
     client.dispose();
   }

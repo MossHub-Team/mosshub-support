@@ -1,13 +1,15 @@
 // Standalone ES module. Customer builds stage this chunk outside the installer.
-// Importing it must have no side effects. Only an accepted room can start ICE.
+// Importing it must have no side effects. Only an accepted room can connect.
 import type { Command, Response } from "./support";
 import { Conversation, type Message } from "./conversation";
+import { MossNetLink, type MossNetPath, type NetCall, type OrderedChannel } from "./mossnet";
 
 export type LinkFailure = "timeout" | "failed" | "lost" | "signal" | "wait";
 export type LinkEvent = LinkFailure | "default" | "mapped" | "local" | "empty" | "open" | "restored";
 
-const defaultStun = "";
-
+// Same discovery endpoint as the accounts service. An omitted ICE field on a
+// rolling deployment must not reduce both peers to mDNS-only negotiation.
+const defaultStun = "stun:stun.cloudflare.com:3478";
 const mapped = (sdp: string) => /^a=candidate:.* typ (srflx|relay)\b/m.test(sdp);
 
 interface Hooks {
@@ -16,7 +18,10 @@ interface Hooks {
     extra: Partial<Command>,
   ): Promise<Response>;
   messages(messages: Message[], incoming: boolean): void;
-  open(tools?: RTCDataChannel): void;
+  net: NetCall;
+  denied(): void;
+  open(tools?: OrderedChannel, path?: MossNetPath): void;
+  pathChanged?(path: MossNetPath): void;
   lost(reason?: LinkFailure, localOnly?: boolean): void;
   observe?(event: LinkEvent): void;
 }
@@ -45,7 +50,8 @@ export class SupportConnection {
   private connectTimer?: ReturnType<typeof setTimeout>;
   private lossTimer?: ReturnType<typeof setTimeout>;
   private peer?: RTCPeerConnection;
-  private channel?: RTCDataChannel;
+  private net?: MossNetLink;
+  private channel?: OrderedChannel;
   private sent = false;
   private lease?: ReturnType<typeof setTimeout>;
   private recoveryDelay = 1000;
@@ -65,7 +71,10 @@ export class SupportConnection {
   }
 
   get active() {
-    return !!this.peer;
+    return !!this.peer || !!this.net;
+  }
+  get onMossNet() {
+    return !!this.net;
   }
   get online() {
     return this.channel?.readyState === "open";
@@ -87,14 +96,18 @@ export class SupportConnection {
     clearTimeout(this.lossTimer);
     clearTimeout(this.lease);
     const peer = this.peer;
+    const net = this.net;
+    this.net = undefined;
     this.peer = undefined;
     this.channel = undefined;
     this.conversation.attach();
     this.sent = false;
     this.localOnly = false;
     peer?.close();
+    net?.close();
   }
   async linkQuality() {
+    if (this.net) return this.net.quality();
     const peer = this.peer;
     if (!peer || !this.channel) throw new Error("offline");
     const stats = await peer.getStats();
@@ -126,6 +139,32 @@ export class SupportConnection {
     };
   }
   async negotiate(out: Response) {
+    if (out.mossnet === true) {
+      if (this.net) return;
+      if (this.peer || out.state !== "accepted" || !out.room || !out.generation)
+        throw Error("invalid room");
+      const link = new MossNetLink(out.room, out.generation, this.hooks.net, {
+        open: (chat, file, assist, path) => {
+          if (this.net !== link) return;
+          this.channel = chat;
+          this.recoveryDelay = 1000;
+          this.conversation.attach(chat, file);
+          if (this.net === link) this.hooks.open(assist, path);
+        },
+        pathChanged: (path) => {
+          if (this.net === link) this.hooks.pathChanged?.(path);
+        },
+        failed: (reason) => {
+          if (this.net !== link) return;
+          if (reason === "denied") this.hooks.denied();
+          else this.hooks.lost(reason);
+        },
+      });
+      this.net = link;
+      void link.start();
+      return;
+    }
+    if (this.net) return;
     const pc = this.peer ?? this.createPeer(out.stun);
     if (!this.staff && !out.sdp) return;
     if (!pc.localDescription) {
@@ -160,7 +199,7 @@ export class SupportConnection {
     const urls = configured && /^stuns?:[a-zA-Z0-9.-]+(:[0-9]{1,5})?$/.test(configured)
       ? configured : defaultStun;
     if (urls !== configured) this.hooks.observe?.("default");
-    const pc = new RTCPeerConnection({ iceServers: urls ? [{ urls }] : [] });
+    const pc = new RTCPeerConnection({ iceServers: [{ urls }] });
     this.peer = pc;
     // Reserve a separate ordered SCTP stream for bulk data. No frames go to
     // this stream until both peers confirm support on the original channel.

@@ -1,4 +1,5 @@
 import type { Attachment } from "./conversation";
+import type { OrderedChannel } from "./mossnet";
 import { chunk, digest, makePacket, shrink } from "./wire";
 
 interface Flight {
@@ -9,7 +10,7 @@ interface Flight {
 interface Job {
   id: string;
   file: Attachment;
-  channel: RTCDataChannel;
+  channel: OrderedChannel;
   zip: boolean;
   cursor: number;
   outstanding: Flight[];
@@ -21,7 +22,7 @@ const packedName =
   /\.(?:png|jpe?g|webp|avif|gif|heic|mp[34]|mov|webm|m4a|ogg|mkv|flac|zip|gz|xz|bz2|zst|rar|7z|apk|docx|xlsx|pptx|woff2)$/i;
 const checksums = new WeakMap<Blob, Uint8Array>();
 
-// One fair writer per connection. SCTP handles packet loss. This upper window
+// One fair writer per connection. The transport handles packet loss. This upper window
 // bounds queued work across all attachments and follows cumulative receipts.
 export class FileSender {
   private jobs = new Map<string, Job>();
@@ -38,7 +39,7 @@ export class FileSender {
   grant(
     id: string,
     file: Attachment,
-    pipe: RTCDataChannel,
+    pipe: OrderedChannel,
     zip: boolean,
     offset: number,
   ) {
@@ -116,7 +117,7 @@ export class FileSender {
           (j) =>
             j.cursor < j.file.size &&
             j.cursor - j.file.offset < 1024 * 1024 &&
-            // Limit the local SCTP queue on long paths, independently of
+            // Limit the local transport queue on long paths, independently of
             // the larger window already in flight over the network.
             j.channel.bufferedAmount < (this.best < 40 ? 64 * 1024 : chunk),
         );
