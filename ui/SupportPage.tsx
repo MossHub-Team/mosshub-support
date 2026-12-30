@@ -43,7 +43,7 @@ const btn = "mh-button";
 const primary = btn + " mh-primary";
 const quiet = btn + " mh-quiet";
 const legal = (page: "privacy" | "terms") =>
-  "https://www.mosshubs.com/" + page + "#remote-support";
+  new URL("/" + page + "#remote-support", window.location.origin).href;
 
 function Fold() {
   return (

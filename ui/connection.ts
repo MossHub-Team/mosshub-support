@@ -6,9 +6,8 @@ import { Conversation, type Message } from "./conversation";
 export type LinkFailure = "timeout" | "failed" | "lost" | "signal" | "wait";
 export type LinkEvent = LinkFailure | "default" | "mapped" | "local" | "empty" | "open" | "restored";
 
-// Same discovery endpoint as the accounts service. An omitted ICE field on a
-// rolling deployment must not reduce both peers to mDNS-only negotiation.
-const defaultStun = "stun:stun.cloudflare.com:3478";
+const defaultStun = "";
+
 const mapped = (sdp: string) => /^a=candidate:.* typ (srflx|relay)\b/m.test(sdp);
 
 interface Hooks {
@@ -161,7 +160,7 @@ export class SupportConnection {
     const urls = configured && /^stuns?:[a-zA-Z0-9.-]+(:[0-9]{1,5})?$/.test(configured)
       ? configured : defaultStun;
     if (urls !== configured) this.hooks.observe?.("default");
-    const pc = new RTCPeerConnection({ iceServers: [{ urls }] });
+    const pc = new RTCPeerConnection({ iceServers: urls ? [{ urls }] : [] });
     this.peer = pc;
     // Reserve a separate ordered SCTP stream for bulk data. No frames go to
     // this stream until both peers confirm support on the original channel.

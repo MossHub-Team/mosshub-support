@@ -2,7 +2,9 @@
   "name": "mosshub-support",
   "private": true,
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "start": "node server/main.mjs",
+    "test": "node --test tests/dual.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.10.1",

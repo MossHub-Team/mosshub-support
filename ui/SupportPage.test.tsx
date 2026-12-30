@@ -298,7 +298,7 @@ it("打开技术支持只显示准备入口，手动准备完成才能复制邮�
     fireEvent.click(await screen.findByRole("button", { name: "同意并连接" }));
     await waitFor(() => expect(peer).toHaveBeenCalledOnce());
     expect(peer).toHaveBeenCalledWith({
-      iceServers: [{ urls: "stun:stun.cloudflare.com:3478" }],
+      iceServers: [],
     });
     expect(
       transport.mock.calls.filter(([q]) => q.action === "accept"),
@@ -390,7 +390,7 @@ it("查看两个协议只打开远程支持章节，不接受邀请或重复显�
       ["《服务条款》", "terms"],
       ["《隐私政策》", "privacy"],
     ]) {
-      const url = "https://www.mosshubs.com/" + page + "#remote-support";
+      const url = new URL("/" + page + "#remote-support", window.location.origin).href;
       const link = screen.getByRole("link", { name: label });
       expect(link).toHaveAttribute("href", url);
       fireEvent.click(link);

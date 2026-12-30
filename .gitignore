@@ -6,3 +6,10 @@
 *.log
 *.pem
 *.key
+/android/.gradle/
+/android/build/
+/android/local.properties
+**/__pycache__/
+*.db
+*.jks
+*.keystore

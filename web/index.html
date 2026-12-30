@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MossHub Support</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"></head>
+<body><main><header><img width="36" src="/icon.svg" alt=""><strong>MossHub Support</strong><button hidden id="exit">退出</button></header>
+<section><h1 id="title">技术支持</h1><p id="status" aria-live="polite">登录自托管工作台</p>
+<form id="login"><input name="name" placeholder="账号" aria-label="账号" autocomplete="username" required><input name="password" placeholder="密码" aria-label="密码" type="password" autocomplete="current-password" required><button>登录</button></form>
+<form hidden id="invite"><input name="email" placeholder="用户账号" aria-label="用户账号" required><button>发出邀请</button></form>
+<div class="actions"><button hidden id="accept">接受</button><button hidden id="end">结束</button></div>
+<div id="feed" hidden role="log"></div><form hidden id="send"><textarea name="text" aria-label="消息" required maxlength="2000" placeholder="输入消息"></textarea><button>发送</button></form>
+<p id="error" role="alert"></p></section><footer><a href="/privacy">隐私说明</a><a href="/terms">使用约定</a></footer></main><script type="module" src="/app.js"></script></body></html>
