@@ -1,0 +1,44 @@
+// Adapted from DesktopCommanderMCP src/utils/lineEndingHandler.ts (MIT, see LICENSE).
+// A WebView has no Node process. Default to Windows line endings for new documents.
+/**
+ * Line ending types
+ */
+export type LineEndingStyle = '\r\n' | '\n' | '\r';
+
+/**
+ * Detect the line ending style used in a file - Optimized version
+ * This algorithm uses early termination for maximum performance
+ */
+export function detectLineEnding(content: string): LineEndingStyle {
+    for (let i = 0; i < content.length; i++) {
+        if (content[i] === '\r') {
+            if (i + 1 < content.length && content[i + 1] === '\n') {
+                return '\r\n';
+            }
+            return '\r';
+        }
+        if (content[i] === '\n') {
+            return '\n';
+        }
+    }
+    
+    // Default to system line ending if no line endings found
+    return '\r\n';
+}
+
+/**
+ * Normalize line endings to match the target style
+ */
+export function normalizeLineEndings(text: string, targetLineEnding: LineEndingStyle): string {
+    // First normalize to LF
+    let normalized = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    
+    // Then convert to target
+    if (targetLineEnding === '\r\n') {
+        return normalized.replace(/\n/g, '\r\n');
+    } else if (targetLineEnding === '\r') {
+        return normalized.replace(/\n/g, '\r');
+    }
+    
+    return normalized;
+}

@@ -1,0 +1,725 @@
+.mh-support {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+  --support-inset: clamp(20px, 5cqw, 64px);
+}
+.mh-brand .edition {
+  color: var(--mh-blue);
+  font-size: 12px;
+  border-left: 1px solid var(--mh-line);
+  padding-left: 9px;
+  margin-left: 2px;
+}
+.mh-nav .staff-entry[aria-current],
+.mh-footer .support-entry[aria-current] {
+  background: var(--mh-action-bg);
+  color: var(--mh-action-ink);
+}
+.mh-nav .staff-entry[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: 7px auto 7px -1px;
+  width: 2px;
+  background: var(--mh-blue);
+  border-radius: 2px;
+}
+.mh-nav:has(.staff-entry) {
+  --mh-nav-row: clamp(25px, 8vh - 17px, 36px);
+  --mh-nav-gap: 3px;
+}
+@media (max-height: 520px) {
+  .mh-app:has(.support-entry[aria-current]) .mh-nav {
+    --mh-nav-gap: 3px;
+    --mh-group-space: 3px;
+  }
+}
+.mh-support .support-error,
+.mh-support [role="alert"] {
+  color: var(--mh-red);
+}
+.mh-app .support-invite {
+  position: absolute;
+  bottom: 43px;
+  right: 12px;
+  z-index: 12;
+  padding: 12px 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-shadow: var(--mh-pop-depth);
+  max-width: calc(100% - 24px);
+  flex-wrap: wrap;
+}
+.mh-app .support-invite button {
+  margin-left: auto;
+}
+.mh-support .intro,
+.mh-support .support-lobby {
+  width: 100%;
+  flex: 1 0 min-content;
+}
+.mh-support .intro,
+.mh-support .support-account {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(12px, 3.6cqh, 28px);
+  padding: clamp(14px, 4cqh, 48px) var(--support-inset);
+}
+.mh-support .mh-fold {
+  height: 124%;
+  bottom: -23%;
+  right: -3%;
+  width: 47%;
+  opacity: 0.38;
+  mask-image: linear-gradient(to right, transparent, #000 40%);
+}
+.mh-support .intro h2,
+.mh-support .invitation-slot p {
+  color: var(--mh-text);
+  font-size: clamp(17px, 2.35cqw, 24px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.mh-support .logs p {
+  color: var(--mh-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.mh-support .intro-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.mh-support :is(.intro-actions, .invitation-slot) .mh-button {
+  min-width: 108px;
+  height: 40px;
+  font-size: 14px;
+  padding-inline: 18px;
+}
+.mh-support .feature-icon,
+.mh-support .profile,
+.mh-support .account-avatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--mh-blue-wash);
+  color: var(--mh-blue);
+  border-radius: 13px;
+  width: 48px;
+  height: 48px;
+}
+.mh-support .profile {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+}
+.mh-support .support-lobby {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows:
+    minmax(min-content, 0.96fr) minmax(min-content, 1.04fr)
+    auto;
+  overflow: clip;
+}
+.mh-support .support-account {
+  border-bottom: 1px solid var(--mh-rule);
+}
+.mh-support .account-line,
+.mh-support .customer-email,
+.mh-support .sent-address,
+.mh-support .invite-form,
+.mh-support .address-field,
+.mh-support .support-notice,
+.mh-support .support-notice > span,
+.mh-support .legal,
+.mh-support .presence,
+.mh-support .agent-name,
+.mh-support .identity,
+.mh-support .chat-header,
+.mh-support .chat-actions,
+.mh-support .log-title,
+.mh-support .log-origin,
+.mh-support .tools,
+.mh-support .chip,
+.mh-support .msg-actions,
+.mh-support .msg-actions button,
+.mh-support .transfer > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mh-support .account-line {
+  gap: 12px;
+  max-width: 100%;
+  color: var(--mh-blue);
+}
+.mh-support .account-avatar {
+  flex: none;
+  width: clamp(43px, 6cqw, 60px);
+  height: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.mh-support .account-name {
+  color: var(--mh-text);
+  font-size: clamp(18px, 2.5cqw, 26px);
+  font-weight: 500;
+}
+.mh-support
+  :is(
+    .account-name,
+    .customer-email > span,
+    .sent-address > span,
+    .identity bdi,
+    .agent-name bdi,
+    .msg-actions > span
+  ) {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mh-support
+  :is(.account-line, .agent-name, .sent-address, .identity, .msg-actions, .chip)
+  > svg,
+.mh-support .identity .profile,
+.mh-support .identity small,
+.mh-support .agent-name > span,
+.mh-support .chip button {
+  flex: none;
+}
+.mh-support .presence {
+  flex: none;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-size: 12px;
+  color: var(--mh-muted);
+  background: var(--mh-control-bg);
+}
+.mh-support .presence[data-ready="true"] {
+  background: var(--mh-green-wash);
+  color: var(--mh-green);
+}
+.mh-support .presence .mh-dot {
+  background: currentColor;
+}
+.mh-support .customer-email,
+.mh-support .sent-address {
+  max-width: 100%;
+  min-width: 0;
+  gap: 18px;
+  font-size: clamp(21px, 3.6cqw, 36px);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.022em;
+  overflow-wrap: anywhere;
+}
+.mh-support .customer-email > span {
+  user-select: text;
+  cursor: text;
+}
+.mh-support .customer-email button,
+.mh-support .invite-form button {
+  min-width: 100px;
+  height: clamp(38px, 5.1cqw, 46px);
+  padding-inline: 18px;
+  font-size: 14px;
+  letter-spacing: normal;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.mh-support .support-account > p {
+  font-size: clamp(13px, 1.8cqw, 16px);
+  margin-top: -4px;
+  color: var(--mh-muted);
+}
+.mh-support .support-account > p[role="alert"] {
+  color: var(--mh-red);
+}
+.mh-support .support-account:has(.invite-form) .mh-fold {
+  right: -9%;
+  opacity: 0.25;
+}
+.mh-support .invite-form {
+  gap: 12px;
+  width: min(100%, 800px);
+  flex-wrap: wrap;
+}
+.mh-support #support-email-error {
+  flex-basis: 100%;
+  color: var(--mh-red);
+  font-size: 13px;
+}
+.mh-support .address-field:has([aria-invalid="true"]) {
+  border-color: var(--mh-red);
+}
+.mh-support .address-field {
+  flex: 1 1 232px;
+  min-width: 0;
+  padding: 0 14px;
+  gap: 11px;
+  height: clamp(42px, 5.8cqw, 52px);
+  color: var(--mh-blue);
+  background: var(--mh-field-focus);
+  border: 1px solid var(--mh-line);
+  border-radius: var(--mh-control-radius);
+}
+.mh-support .address-field:focus-within {
+  outline: 3px solid var(--mh-field-ring);
+  border-color: var(--mh-bar);
+}
+.mh-support .address-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: clamp(14px, 2cqw, 17px);
+  outline: none;
+  background: none;
+  color: var(--mh-text);
+}
+.mh-support .invite-form button {
+  height: clamp(42px, 5.8cqw, 52px);
+}
+.mh-support .invite-form button:disabled {
+  opacity: 1;
+  color: var(--mh-muted);
+  background: var(--mh-tint);
+  border-color: var(--mh-line);
+}
+.mh-support .invitation-slot,
+.mh-support .permission {
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(11px, 3.6cqh, 30px);
+}
+.mh-support .invitation-slot {
+  padding: clamp(14px, 3.6cqh, 42px) 15px;
+}
+.mh-support .invitation-slot .mh-ring {
+  flex: none;
+  width: 35px;
+  height: 35px;
+  border-width: 3px;
+}
+.mh-support .support-paper {
+  height: clamp(78px, 22cqh, 152px);
+  width: auto;
+  max-width: 75%;
+  flex: none;
+  stroke: color-mix(in srgb, var(--mh-bar) 72%, var(--mh-panel));
+  stroke-width: 1.25px;
+  filter: drop-shadow(
+    0 5px 5px color-mix(in srgb, var(--mh-bar-accent) 10%, transparent)
+  );
+}
+.mh-support .support-paper image {
+  opacity: 0.78;
+}
+.dark .mh-support .support-paper image {
+  filter: brightness(0) invert(1);
+}
+.mh-support .agent-name {
+  color: var(--mh-blue);
+  font-size: clamp(15px, 2cqw, 19px);
+  justify-content: center;
+  max-width: 100%;
+  min-width: 0;
+}
+.mh-support .positive,
+.mh-support .agent-name svg:last-child,
+.mh-support .support-notice svg {
+  color: var(--mh-green);
+}
+.mh-support .support-notice {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 9px;
+  color: var(--mh-muted);
+  font-size: clamp(12px, 1.62cqw, 14px);
+  border-top: 1px solid var(--mh-rule);
+  padding: clamp(10px, 3cqh, 20px) clamp(16px, 3.5cqw, 38px);
+  background: var(--mh-panel-low);
+}
+.mh-support .legal {
+  gap: 5px;
+}
+.mh-support .legal a,
+.mh-support .transfer button,
+.mh-support .msg-actions button {
+  color: var(--mh-blue);
+  font-size: 12px;
+}
+.mh-support .legal a {
+  font-size: inherit;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.mh-support .legal a:is(:hover, :focus-visible),
+.mh-support .transfer button:hover,
+.mh-support .msg-actions button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mh-support .conversation {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 310px;
+  overflow: hidden;
+  font-size: clamp(14px, 1.8cqw, 16px);
+}
+.mh-support .chat-header {
+  flex: none;
+  min-height: 60px;
+  padding: 12px 18px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--mh-rule);
+}
+.mh-support .identity {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+.mh-support .chat-actions {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.mh-support .conversation :is(.chat-actions, .tools) .mh-button {
+  font-size: 13px;
+  height: 34px;
+}
+.mh-support .toggle-logs[aria-expanded="true"] {
+  color: var(--mh-blue);
+  background: var(--mh-blue-wash);
+}
+.mh-support .workspace {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+}
+.mh-support .chat {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mh-support .thread {
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+  overscroll-behavior: contain;
+  padding: 14px 18px;
+  scrollbar-width: thin;
+}
+.mh-support .latest {
+  align-self: center;
+  background: var(--mh-blue-wash);
+  color: var(--mh-blue);
+  margin: 4px;
+  padding: 5px 14px;
+  font-size: 13px;
+  border-radius: 20px;
+}
+.mh-support .empty {
+  display: flex;
+  height: 100%;
+  min-height: 50px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--mh-muted);
+  gap: 9px;
+}
+.mh-support .empty svg {
+  color: var(--mh-bar);
+}
+.mh-support .logs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow: auto;
+  width: min(38%, 295px);
+  border-left: 1px solid var(--mh-rule);
+  padding: 13px 15px;
+  background: var(--mh-panel-low);
+}
+.mh-support .log-title h2 {
+  margin-right: auto;
+}
+.mh-support .logs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mh-support .logs li {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--mh-rule);
+}
+.mh-support .log-origin {
+  font-size: 12px;
+  color: var(--mh-muted);
+  margin-top: auto;
+}
+.mh-support small {
+  font-size: 12px;
+}
+.mh-support .message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-bottom: 13px;
+}
+.mh-support .mine {
+  align-items: flex-end;
+}
+.mh-support .bubble {
+  max-width: min(87%, 680px);
+  line-height: 1.65;
+  background: var(--mh-control-bg);
+  padding: 8px 12px;
+  border-radius: 3px 10px 10px 10px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.mh-support .mine .bubble {
+  background: var(--mh-blue-wash);
+  border-radius: 10px 3px 10px 10px;
+}
+.mh-support blockquote {
+  padding-left: 8px;
+  border-left: 2px solid var(--mh-bar);
+  margin: 0 0 4px;
+  font-size: 12px;
+  color: var(--mh-muted);
+}
+.mh-support .msg-actions {
+  max-width: 100%;
+  font-size: 11px;
+  color: var(--mh-muted);
+  gap: 10px;
+}
+.mh-support .msg-actions button {
+  flex-shrink: 0;
+  gap: 3px;
+  min-height: 19px;
+}
+.mh-support .editor {
+  border-top: 1px solid var(--mh-rule);
+  padding: 8px 12px 10px;
+  flex: none;
+}
+.mh-support .editor textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  min-height: clamp(48px, 12cqh, 96px);
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+  outline: none;
+}
+.mh-support .editor:focus-within {
+  border-color: var(--mh-bar);
+}
+.mh-support .tools {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.mh-support .tools > button:last-child {
+  margin-left: auto;
+  padding-inline: 12px;
+}
+.mh-support .chip {
+  width: fit-content;
+  max-width: 100%;
+  background: var(--mh-tint);
+  border-radius: 7px;
+  margin-bottom: 5px;
+  padding: 3px 5px 3px 9px;
+  font-size: 12px;
+}
+.mh-support .chip span {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.mh-support .bubble:has(.transfer) {
+  min-width: min(270px, 87%);
+  padding-block: 12px;
+}
+.mh-support .transfer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+.mh-support .transfer > div {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mh-support .transfer > div:first-of-type {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr) auto;
+  gap: 7px;
+}
+.mh-support .transfer > div:first-of-type svg {
+  color: var(--mh-blue);
+}
+.mh-support .transfer > div:last-child small {
+  margin-right: auto;
+}
+.mh-support .transfer + div {
+  margin-top: 6px;
+}
+.mh-support .transfer span {
+  min-width: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.mh-support .transfer small {
+  color: var(--mh-muted);
+  font-variant-numeric: tabular-nums;
+}
+.mh-support progress {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  height: 5px;
+  border-radius: 6px;
+  background: var(--mh-bar-empty);
+}
+.mh-support progress::-webkit-progress-bar {
+  background: var(--mh-bar-empty);
+  border-radius: 6px;
+}
+.mh-support progress::-webkit-progress-value {
+  background: var(--mh-bar-accent);
+  border-radius: 6px;
+}
+.mh-support progress::-moz-progress-bar {
+  background: var(--mh-bar-accent);
+  border-radius: 6px;
+}
+.mh-support .support-error {
+  font-size: 12px;
+}
+.mh-support .support-lobby[data-waiting="true"] .invitation-slot {
+  gap: clamp(8px, 1.9cqh, 16px);
+  padding-block: clamp(10px, 2cqh, 22px);
+}
+.mh-support .support-lobby[data-waiting="true"] .support-paper {
+  height: clamp(44px, 14cqh, 126px);
+}
+@container (max-height: 440px) {
+  .mh-support .support-account {
+    padding-block: 13px;
+    gap: 11px;
+  }
+  .mh-support .account-avatar {
+    width: 42px;
+  }
+  .mh-support .invitation-slot {
+    padding-block: 12px;
+  }
+  .mh-support .support-notice {
+    padding-block: 9px;
+    gap: 5px;
+  }
+}
+@container (max-width:590px) {
+  .mh-support .logs {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(100%, 300px);
+    box-shadow: var(--mh-pop-depth);
+  }
+  .mh-support .support-notice {
+    justify-content: center;
+  }
+  .mh-support .mh-fold {
+    opacity: 0.14;
+  }
+  .mh-support .chat-header {
+    padding: 8px 10px;
+  }
+  .mh-support .thread {
+    padding: 10px;
+  }
+  .mh-support .editor {
+    padding: 7px;
+  }
+}
+@container (max-width: 430px) {
+  .mh-support .conversation .tools .mh-button {
+    padding-inline: 5px;
+    gap: 4px;
+  }
+  .mh-support .invite-form button {
+    width: 100%;
+  }
+  .mh-support .account-line {
+    gap: 8px;
+  }
+  .mh-support .intro-actions {
+    justify-content: center;
+  }
+  .mh-support .customer-email {
+    font-size: 19px;
+    gap: 12px;
+  }
+  .mh-support .customer-email button {
+    height: 34px;
+    min-width: 0;
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 700px) {
+  .mh-footer:has(.support-entry, .stop-link) {
+    gap: 2px;
+    padding: 0 7px;
+  }
+  .mh-footer:has(.support-entry, .stop-link) .mh-button {
+    padding: 0 5px;
+  }
+}
+@media (max-width: 530px) {
+  .mh-footer:has(.support-entry, .stop-link)
+    button:not(.support-entry, .stop-link)
+    span {
+    display: none;
+  }
+  .mh-footer:has(.stop-link) .privacy-link {
+    display: none;
+  }
+  .mh-footer:has(.support-entry, .stop-link) .mh-footer-status {
+    font-size: 11px;
+  }
+}
+
+.mh-support .support-permission { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }

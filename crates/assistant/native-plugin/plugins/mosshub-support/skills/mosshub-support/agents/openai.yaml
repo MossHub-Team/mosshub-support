@@ -1,0 +1,4 @@
+interface:
+  display_name: "MossHub 客服"
+  short_description: "操作当前已授权的客户机并查看支持状态"
+  default_prompt: "用 $mosshub-support 根据我的任务检查已连接的客户机。"

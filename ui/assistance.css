@@ -1,0 +1,259 @@
+.mh-support .assist-consent {
+  display: grid;
+  gap: 8px;
+  font-size: clamp(13px, 1.72cqw, 15px);
+  line-height: 1.65;
+  text-wrap: balance;
+  color: var(--mh-muted);
+}
+.mh-support .support-setup {
+  flex: 1 0 min-content;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  background:
+    radial-gradient(
+      ellipse at 50% 25%,
+      color-mix(in srgb, var(--mh-blue-wash) 48%, transparent),
+      transparent 64%
+    ),
+    var(--mh-panel);
+}
+.mh-support .support-setup-body {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: clamp(10px, 2.8cqh, 20px);
+  padding: clamp(16px, 5cqh, 48px) 24px;
+}
+.mh-support .support-setup-body h2 {
+  font-size: clamp(19px, 3cqw, 25px);
+  font-weight: 550;
+  color: var(--mh-text);
+  margin: 0;
+}
+.mh-support .support-setup-body .mh-button {
+  min-width: 164px;
+  min-height: 42px;
+  padding-inline: 22px;
+  margin-top: 4px;
+  font-size: 14px;
+}
+.mh-support .support-setup-detail {
+  display: grid;
+  align-items: center;
+  width: min(100%, 410px);
+  min-height: 36px;
+  font-size: clamp(13px, 1.8cqw, 15px);
+  text-wrap: balance;
+  line-height: 1.65;
+  color: var(--mh-muted);
+}
+.mh-support .support-setup-detail p {
+  margin: 0;
+}
+.mh-support .support-prepared {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--mh-green);
+}
+.mh-support .support-preparing {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.mh-support .support-preparing progress {
+  width: min(100%, 320px);
+  height: 5px;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  accent-color: var(--mh-green);
+}
+.mh-support .support-preparing progress::-webkit-progress-bar {
+  background: var(--mh-tint);
+}
+.mh-support .support-preparing progress::-webkit-progress-value {
+  background: var(--mh-green);
+  border-radius: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mh-support .support-preparing progress::-webkit-progress-value {
+    transition: width 160ms ease-out;
+  }
+}
+.mh-support .consent-terms {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.mh-support .consent-terms .legal {
+  gap: 0;
+}
+.mh-support .consent-terms a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.mh-support .assist-activity {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 5px 17px;
+  min-height: 36px;
+  color: var(--mh-muted);
+  background: var(--mh-panel-low);
+  border-bottom: 1px solid var(--mh-rule);
+  font-size: 13px;
+}
+.mh-support .assist-activity > svg {
+  color: var(--mh-green);
+  flex-shrink: 0;
+}
+.mh-support .assist-activity > span {
+  min-width: 0;
+  flex: 1 1 10em;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.mh-support :is(.assist-activity, .assist-history li)[data-tone="error"] > svg,
+.mh-support .assist-history li[data-tone="error"] > small {
+  color: var(--mh-red);
+}
+.mh-support
+  :is(.assist-activity, .assist-history li):is(
+    [data-tone="pending"],
+    [data-tone="uncertain"]
+  )
+  > svg {
+  color: var(--mh-blue);
+}
+.mh-support .assist-activity .mh-button {
+  flex: none;
+  margin-left: auto;
+  color: var(--mh-blue);
+  height: 26px;
+  font-size: 12px;
+}
+.mh-support .support-codex {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mh-text);
+}
+.mh-support .support-account:has(.support-codex) .account-line {
+  width: 100%;
+  flex-wrap: wrap;
+}
+.mh-support .account-line .support-codex {
+  margin-inline-start: auto;
+  background: var(--mh-panel);
+  border: 1px solid var(--mh-rule);
+  border-radius: 10px;
+  padding: 3px 3px 3px 12px;
+}
+.mh-support .support-codex .mh-button {
+  min-height: 29px;
+  padding: 3px 11px;
+  color: var(--mh-blue);
+  background: var(--mh-blue-wash);
+  font-size: 13px;
+}
+.mh-support .support-codex .mh-button[aria-pressed="true"] {
+  background: var(--mh-green-wash);
+  color: var(--mh-green);
+}
+.mh-support .support-codex .mh-button:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.mh-support .support-codex small {
+  font-weight: normal;
+  max-width: min(13em, 40cqw);
+  overflow-wrap: anywhere;
+}
+.mh-support .assist-receipt {
+  min-width: 0;
+  grid-column: 2;
+}
+.mh-support .assist-receipt button {
+  padding: 3px 0;
+  color: var(--mh-blue);
+  text-underline-offset: 3px;
+}
+.mh-support .assist-receipt button:hover {
+  text-decoration: underline;
+}
+.mh-support .assist-receipt pre {
+  margin: 4px 0 0;
+  max-height: 260px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 8px;
+  border: 1px solid var(--mh-rule);
+  border-radius: 6px;
+  color: var(--mh-text);
+  background: var(--mh-panel);
+  font-size: 12px;
+}
+.mh-support .logs .assist-history {
+  border-top: 1px solid var(--mh-rule);
+  padding-top: 10px;
+  font-size: 12px;
+  color: var(--mh-muted);
+}
+.mh-support .logs .assist-history li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: start;
+  gap: 3px 6px;
+  padding-block: 8px;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.mh-support .assist-history li > svg {
+  margin-top: 2px;
+}
+.mh-support .assist-history li[data-tone="success"] > svg {
+  color: var(--mh-green);
+}
+.mh-support .assist-history small {
+  grid-column: 2;
+  color: var(--mh-text);
+  font-size: inherit;
+}
+@container (max-height: 490px) {
+  .mh-support .permission {
+    gap: 9px;
+  }
+  .mh-support .assist-consent {
+    font-size: 13px;
+    gap: 4px;
+  }
+}
+@container (max-width: 480px) {
+  .mh-support .support-lobby:has(.assist-consent) .support-account {
+    padding-block: 10px;
+    gap: 8px;
+  }
+  .mh-support
+    .support-lobby:has(.assist-consent)
+    :is(.support-notice, .invitation-slot) {
+    padding-block: 8px;
+    gap: 5px;
+  }
+}

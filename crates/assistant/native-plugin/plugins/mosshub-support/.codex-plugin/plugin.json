@@ -1,0 +1,12 @@
+{
+  "name": "mosshub-support",
+  "version": "1.1.0",
+  "description": "在 Codex 中查看当前 MossHub 支持会话，并通过客户授权的 P2P 连接操作客户机文件、终端、搜索和进程。",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MossHub 客服",
+    "shortDescription": "支持当前连接的客户机文件、终端和进程",
+    "category": "Productivity"
+  }
+}

@@ -1,0 +1,198 @@
+.mh-support .linking {
+  flex: 1 0 auto;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(24px, 7cqh, 46px);
+  padding: 22px;
+  background:
+    radial-gradient(
+      ellipse at 50% 39%,
+      color-mix(in srgb, #e2ba77 12%, transparent),
+      transparent 63%
+    ),
+    var(--mh-panel);
+}
+.mh-support .support-scene {
+  --glint: color-mix(in srgb, var(--mh-bar) 64%, #d79f4a);
+  color: var(--mh-text);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  animation: support-arrive 0.42s ease-out both;
+}
+.mh-support .support-scene strong {
+  font-size: clamp(17px, 2.4cqw, 23px);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+.mh-support .support-scene small {
+  font-size: 13px;
+  color: var(--mh-muted);
+  line-height: 1.55;
+}
+.mh-support .support-orbit {
+  position: relative;
+  width: min(100%, 420px, 83cqh);
+  aspect-ratio: 400/142;
+  color: var(--glint);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glint) 14%, transparent),
+    transparent
+  );
+}
+.mh-support .support-orbit > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: inherit;
+}
+.mh-support .support-orbit span {
+  position: absolute;
+  top: 50%;
+  left: 19%;
+  width: 11%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--glint) 43%, transparent);
+  background: var(--mh-panel);
+  box-shadow: 0 5px 14px #8b642219;
+}
+.mh-support .support-orbit span:last-child {
+  left: 81%;
+}
+.mh-support .support-orbit span svg {
+  width: 47%;
+  height: 47%;
+  color: inherit;
+  stroke-width: 1.5;
+}
+.mh-support .support-orbit .orbit-seal {
+  left: 50%;
+  width: 16%;
+  color: color-mix(in srgb, var(--glint) 82%, var(--mh-text));
+  background: linear-gradient(
+    150deg,
+    var(--mh-panel),
+    color-mix(in srgb, var(--glint) 20%, var(--mh-panel))
+  );
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--glint) 9%, transparent),
+    0 7px 22px #93622020,
+    inset 0 1px #ffffff60;
+}
+.mh-support .orbit-light {
+  position: absolute;
+  left: 27%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 1.6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  animation: support-meet 3.6s ease-in-out infinite;
+}
+.mh-support .orbit-light + i {
+  left: 73%;
+  --travel: -850%;
+}
+.mh-support .orbit-wave {
+  transform-origin: 200px 71px;
+  animation: support-breathe 3.6s ease-in-out infinite;
+}
+.mh-support .invitation-slot .support-orbit {
+  width: min(330px, 100%, 53cqh);
+}
+.mh-support .support-scene[data-phase="online"] {
+  --glint: #559580;
+}
+.mh-support .empty .support-orbit {
+  width: min(285px, 100%, 39cqh);
+}
+.mh-support .empty .support-scene strong {
+  font-size: 16px;
+}
+.mh-support
+  .empty
+  .support-scene[data-phase="online"]
+  :is(.orbit-light, .orbit-wave) {
+  animation-iteration-count: 1;
+}
+.mh-support .link-resume {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 7px 12px;
+  background: var(--mh-blue-wash);
+  color: var(--mh-blue);
+  font-size: 12px;
+}
+.mh-support .link-resume::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: support-breathe 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes support-breathe {
+  0%,
+  100% {
+    opacity: 0.32;
+    scale: 1;
+  }
+  50% {
+    opacity: 0.07;
+    scale: 1.35;
+  }
+}
+@keyframes support-meet {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  22%,
+  68% {
+    opacity: 0.95;
+  }
+  82%,
+  99% {
+    opacity: 0;
+    transform: translateX(var(--travel, 850%));
+  }
+}
+@keyframes support-arrive {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@container (max-height: 410px) {
+  .mh-support .empty .support-orbit {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mh-support :is(.support-scene, .orbit-wave, .orbit-light),
+  .mh-support .link-resume::before {
+    animation: none;
+  }
+}
